@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sonicintent.local/contracts/program.schema.json",
+  "title": "Audio Program (P_s)",
+  "x-contract-version": "1.0.0",
+  "type": "object",
+  "required": [
+    "schema",
+    "scene",
+    "planner",
+    "units"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "sonicintent.audio_program/1"
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "name",
+        "path",
+        "guid"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string"
+        },
+        "guid": {
+          "type": "string"
+        },
+        "unity": {
+          "type": "string"
+        },
+        "captured_at": {
+          "type": "string"
+        }
+      }
+    },
+    "planner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/unit"
+      }
+    },
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "required": [
+        "id",
+        "semantics",
+        "role",
+        "participants",
+        "source",
+        "trigger",
+        "audibility",
+        "evidence",
+        "generation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_\\-.]+$"
+        },
+        "semantics": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "bed",
+            "loop",
+            "one_shot"
+          ]
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "source": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "virtual"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "object_id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "object"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "follow": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "trigger": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "always"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "event",
+                "object_id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "event"
+                },
+                "event": {
+                  "enum": [
+                    "collision",
+                    "trigger",
+                    "animation_phase"
+                  ]
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "min_intensity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "cooldown_s": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "observed": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "audibility": {
+          "type": "object",
+          "required": [
+            "min_distance",
+            "max_distance"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "min_distance": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max_distance": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "generation": {
+          "type": "object",
+          "required": [
+            "intensity",
+            "duration",
+            "loopable",
+            "dry",
+            "variants",
+            "prompt"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "material": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "duration": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 30
+            },
+            "loopable": {
+              "type": "boolean"
+            },
+            "dry": {
+              "type": "boolean"
+            },
+            "variants": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "negative": {
+              "type": "string"
+            }
+          }
+        },
+        "provenance": {
+          "enum": [
+            "rule",
+            "vlm",
+            "manual"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "action": {
+          "type": "object"
+        }
+      },
+      "if": {
+        "properties": {
+          "role": {
+            "const": "one_shot"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "trigger": {
+            "properties": {
+              "type": {
+                "const": "event"
+              }
+            }
+          },
+          "generation": {
+            "properties": {
+              "loopable": {
+                "const": false
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "trigger": {
+            "properties": {
+              "type": {
+                "const": "always"
+              }
+            }
+          },
+          "generation": {
+            "properties": {
+              "loopable": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -31,6 +31,14 @@ namespace SonicIntent.EditorTools
                     if (rec == null) continue;
                     b.objects.Add(rec); byId[rec.id] = t;
                 }
+            // Contract: `parent` is the nearest *recorded* ancestor (or empty). Transforms filtered out
+            // above (empty groups, bones) are skipped so no parent pointer dangles.
+            foreach (var o in b.objects)
+            {
+                var t = byId[o.id].parent;
+                while (t != null && !byId.ContainsKey(SIEvents.IdOf(t))) t = t.parent;
+                o.parent = t != null ? SIEvents.IdOf(t) : "";
+            }
             AddStaticRelations(b, byId);
             return b;
         }

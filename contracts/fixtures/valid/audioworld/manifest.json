@@ -1,0 +1,206 @@
+{
+  "schema": "sonicintent.audioworld/1",
+  "scene": {
+    "name": "FixtureKitchen",
+    "path": "Assets/Scenes/FixtureKitchen.unity",
+    "guid": "fx000000",
+    "unity": "2022.3.62f3c1"
+  },
+  "planner": "rule",
+  "generator": "fixture",
+  "assets": [
+    {
+      "asset_id": "u00_room_tone__v0",
+      "unit_id": "u00_room_tone",
+      "file": "audio/u00_room_tone__v0.wav",
+      "role": "bed",
+      "participants": [],
+      "anchor_id": "anc_u00_room_tone",
+      "template_id": "tpl_u00_room_tone",
+      "rule_id": "rule_u00_room_tone",
+      "audibility": {
+        "min_distance": 0,
+        "max_distance": 0
+      },
+      "duration_s": 7.76,
+      "sample_rate": 44100,
+      "channels": 1,
+      "loudness_dbfs_rms": -30.0,
+      "variant": 0,
+      "intensity": 0.3,
+      "sha256": "65725b85e2b3cced",
+      "provenance": {
+        "original": "original/u00_room_tone__v0.wav",
+        "steps": [
+          {
+            "op": "synthetic_fixture"
+          }
+        ]
+      },
+      "loop": {
+        "loop_start_sample": 0,
+        "loop_end_sample": 342216,
+        "crossfade_s": 0.25
+      }
+    },
+    {
+      "asset_id": "u01_fridge_hum__v0",
+      "unit_id": "u01_fridge_hum",
+      "file": "audio/u01_fridge_hum__v0.wav",
+      "role": "loop",
+      "participants": [
+        "fx000000:Kitchen#0/Fridge#0"
+      ],
+      "anchor_id": "anc_u01_fridge_hum",
+      "template_id": "tpl_u01_fridge_hum",
+      "rule_id": "rule_u01_fridge_hum",
+      "audibility": {
+        "min_distance": 0.5,
+        "max_distance": 18.0
+      },
+      "duration_s": 5.76,
+      "sample_rate": 44100,
+      "channels": 1,
+      "loudness_dbfs_rms": -24.0,
+      "variant": 0,
+      "intensity": 0.35,
+      "sha256": "d33fcb054542bdce",
+      "provenance": {
+        "original": "original/u01_fridge_hum__v0.wav",
+        "steps": [
+          {
+            "op": "synthetic_fixture"
+          }
+        ]
+      },
+      "loop": {
+        "loop_start_sample": 0,
+        "loop_end_sample": 254016,
+        "crossfade_s": 0.25
+      }
+    },
+    {
+      "asset_id": "u02_mug_knock__v0",
+      "unit_id": "u02_mug_knock",
+      "file": "audio/u02_mug_knock__v0.wav",
+      "role": "one_shot",
+      "participants": [
+        "fx000000:Kitchen#0/Table#1/Mug#0",
+        "fx000000:Kitchen#0/Table#1"
+      ],
+      "anchor_id": "anc_u02_mug_knock",
+      "template_id": "tpl_u02_mug_knock",
+      "rule_id": "rule_u02_mug_knock",
+      "audibility": {
+        "min_distance": 0.5,
+        "max_distance": 20.0
+      },
+      "duration_s": 0.25,
+      "sample_rate": 44100,
+      "channels": 1,
+      "loudness_dbfs_rms": -18.0,
+      "variant": 0,
+      "intensity": 0.55,
+      "sha256": "a696d9353a05b73f",
+      "provenance": {
+        "original": "original/u02_mug_knock__v0.wav",
+        "steps": [
+          {
+            "op": "synthetic_fixture"
+          }
+        ]
+      },
+      "onset_offset_s": 0.01
+    }
+  ],
+  "anchors": [
+    {
+      "id": "anc_u00_room_tone",
+      "type": "virtual"
+    },
+    {
+      "id": "anc_u01_fridge_hum",
+      "type": "object",
+      "object_id": "fx000000:Kitchen#0/Fridge#0",
+      "path": "Kitchen/Fridge",
+      "dynamic": false,
+      "follow": false
+    },
+    {
+      "id": "anc_u02_mug_knock",
+      "type": "object",
+      "object_id": "fx000000:Kitchen#0/Table#1/Mug#0",
+      "path": "Kitchen/Table/Mug",
+      "dynamic": true,
+      "follow": true
+    }
+  ],
+  "templates": [
+    {
+      "id": "tpl_u00_room_tone",
+      "unit_id": "u00_room_tone",
+      "role": "bed",
+      "variant_selection": "intensity_then_stable_seed",
+      "spatial": false,
+      "loop": true
+    },
+    {
+      "id": "tpl_u01_fridge_hum",
+      "unit_id": "u01_fridge_hum",
+      "role": "loop",
+      "variant_selection": "intensity_then_stable_seed",
+      "spatial": true,
+      "loop": true
+    },
+    {
+      "id": "tpl_u02_mug_knock",
+      "unit_id": "u02_mug_knock",
+      "role": "one_shot",
+      "variant_selection": "intensity_then_stable_seed",
+      "spatial": true,
+      "loop": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule_u00_room_tone",
+      "template_id": "tpl_u00_room_tone",
+      "anchor_id": "anc_u00_room_tone",
+      "type": "always",
+      "audibility": {
+        "min_distance": 0,
+        "max_distance": 0
+      }
+    },
+    {
+      "id": "rule_u01_fridge_hum",
+      "template_id": "tpl_u01_fridge_hum",
+      "anchor_id": "anc_u01_fridge_hum",
+      "type": "always",
+      "audibility": {
+        "min_distance": 0.5,
+        "max_distance": 18.0
+      }
+    },
+    {
+      "id": "rule_u02_mug_knock",
+      "template_id": "tpl_u02_mug_knock",
+      "anchor_id": "anc_u02_mug_knock",
+      "type": "event",
+      "event": "collision",
+      "object_id": "fx000000:Kitchen#0/Table#1/Mug#0",
+      "min_intensity": 0.05,
+      "cooldown_s": 0.08,
+      "observed": 1,
+      "audibility": {
+        "min_distance": 0.5,
+        "max_distance": 20.0
+      }
+    }
+  ],
+  "zones": [],
+  "checks": {
+    "errors": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "schema": "sonicintent.bundle/1",
+  "scene": {
+    "name": "FixtureKitchen",
+    "path": "Assets/Scenes/FixtureKitchen.unity",
+    "guid": "fx000000",
+    "unity": "2022.3.62f3c1"
+  },
+  "objects": [
+    {
+      "id": "fx000000:Kitchen#0",
+      "parent": "",
+      "name": "Kitchen",
+      "path": "Kitchen",
+      "position": {
+        "x": 0,
+        "y": 1.4,
+        "z": 0
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "bounds": {
+        "center": {
+          "x": 0,
+          "y": 1.4,
+          "z": 0
+        },
+        "size": {
+          "x": 6,
+          "y": 2.8,
+          "z": 5
+        }
+      },
+      "materials": [
+        "Plaster"
+      ],
+      "components": [
+        "MeshRenderer"
+      ],
+      "callbacks": [],
+      "dynamic": false,
+      "animation": []
+    },
+    {
+      "id": "fx000000:Kitchen#0/Fridge#0",
+      "parent": "fx000000:Kitchen#0",
+      "name": "Fridge",
+      "path": "Kitchen/Fridge",
+      "position": {
+        "x": -2.5,
+        "y": 0.9,
+        "z": 1.5
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "bounds": {
+        "center": {
+          "x": -2.5,
+          "y": 0.9,
+          "z": 1.5
+        },
+        "size": {
+          "x": 0.8,
+          "y": 1.8,
+          "z": 0.7
+        }
+      },
+      "materials": [
+        "Metal"
+      ],
+      "components": [
+        "MeshRenderer",
+        "BoxCollider"
+      ],
+      "callbacks": [],
+      "dynamic": false,
+      "animation": []
+    },
+    {
+      "id": "fx000000:Kitchen#0/Table#1",
+      "parent": "fx000000:Kitchen#0",
+      "name": "Table",
+      "path": "Kitchen/Table",
+      "position": {
+        "x": 0.5,
+        "y": 0.4,
+        "z": 0
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "bounds": {
+        "center": {
+          "x": 0.5,
+          "y": 0.4,
+          "z": 0
+        },
+        "size": {
+          "x": 1.2,
+          "y": 0.8,
+          "z": 0.8
+        }
+      },
+      "materials": [
+        "Wood"
+      ],
+      "components": [
+        "MeshRenderer",
+        "BoxCollider"
+      ],
+      "callbacks": [],
+      "dynamic": false,
+      "animation": []
+    },
+    {
+      "id": "fx000000:Kitchen#0/Table#1/Mug#0",
+      "parent": "fx000000:Kitchen#0/Table#1",
+      "name": "Mug",
+      "path": "Kitchen/Table/Mug",
+      "position": {
+        "x": 0.5,
+        "y": 0.86,
+        "z": 0
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "bounds": {
+        "center": {
+          "x": 0.5,
+          "y": 0.86,
+          "z": 0
+        },
+        "size": {
+          "x": 0.09,
+          "y": 0.1,
+          "z": 0.09
+        }
+      },
+      "materials": [
+        "Ceramic"
+      ],
+      "components": [
+        "MeshRenderer",
+        "Rigidbody",
+        "CapsuleCollider"
+      ],
+      "callbacks": [
+        "collision"
+      ],
+      "dynamic": true,
+      "animation": []
+    }
+  ],
+  "relations": [
+    {
+      "type": "child_of",
+      "a": "fx000000:Kitchen#0/Fridge#0",
+      "b": "fx000000:Kitchen#0"
+    },
+    {
+      "type": "child_of",
+      "a": "fx000000:Kitchen#0/Table#1",
+      "b": "fx000000:Kitchen#0"
+    },
+    {
+      "type": "child_of",
+      "a": "fx000000:Kitchen#0/Table#1/Mug#0",
+      "b": "fx000000:Kitchen#0/Table#1"
+    },
+    {
+      "type": "near",
+      "a": "fx000000:Kitchen#0/Table#1/Mug#0",
+      "b": "fx000000:Kitchen#0/Table#1",
+      "value": 0.0
+    },
+    {
+      "type": "contact",
+      "a": "fx000000:Kitchen#0/Table#1/Mug#0",
+      "b": "fx000000:Kitchen#0/Table#1",
+      "value": 0.55,
+      "t": 3.2
+    }
+  ],
+  "log": {
+    "duration": 10.0,
+    "sample_hz": 10.0,
+    "samples": [
+      {
+        "t": 3.0,
+        "id": "fx000000:Kitchen#0/Table#1/Mug#0",
+        "p": {
+          "x": 0.5,
+          "y": 1.0,
+          "z": 0
+        },
+        "v": {
+          "x": 0,
+          "y": -1.2,
+          "z": 0
+        }
+      },
+      {
+        "t": 3.1,
+        "id": "fx000000:Kitchen#0/Table#1/Mug#0",
+        "p": {
+          "x": 0.5,
+          "y": 0.9,
+          "z": 0
+        },
+        "v": {
+          "x": 0,
+          "y": -1.0,
+          "z": 0
+        }
+      }
+    ],
+    "events": [
+      {
+        "t": 3.2,
+        "kind": "collision",
+        "a": "fx000000:Kitchen#0/Table#1/Mug#0",
+        "b": "fx000000:Kitchen#0/Table#1",
+        "intensity": 0.55,
+        "p": {
+          "x": 0.5,
+          "y": 0.82,
+          "z": 0
+        }
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "ov_0",
+      "kind": "overview",
+      "file": "images/ov_0.png",
+      "targets": [],
+      "visible": [
+        "fx000000:Kitchen#0/Fridge#0",
+        "fx000000:Kitchen#0/Table#1",
+        "fx000000:Kitchen#0/Table#1/Mug#0"
+      ],
+      "camera": {
+        "position": {
+          "x": 2,
+          "y": 1.6,
+          "z": -2
+        },
+        "forward": {
+          "x": -0.6,
+          "y": -0.2,
+          "z": 0.7
+        },
+        "fov": 50,
+        "width": 512,
+        "height": 384
+      }
+    },
+    {
+      "id": "cu_1",
+      "kind": "closeup",
+      "file": "images/cu_1.png",
+      "targets": [
+        "fx000000:Kitchen#0/Table#1/Mug#0"
+      ],
+      "visible": [
+        "fx000000:Kitchen#0/Table#1/Mug#0",
+        "fx000000:Kitchen#0/Table#1"
+      ]
+    },
+    {
+      "id": "cu_2",
+      "kind": "closeup",
+      "file": "images/cu_2.png",
+      "targets": [
+        "fx000000:Kitchen#0/Fridge#0"
+      ],
+      "visible": [
+        "fx000000:Kitchen#0/Fridge#0"
+      ]
+    }
+  ]
+}

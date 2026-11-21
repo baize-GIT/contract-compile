@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sonicintent.local/contracts/bundle.schema.json",
+  "title": "Candidate Sound-Producing Bundle (B_s)",
+  "x-contract-version": "1.0.0",
+  "type": "object",
+  "required": [
+    "schema",
+    "scene",
+    "objects",
+    "relations",
+    "log",
+    "observations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "sonicintent.bundle/1"
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "name",
+        "path",
+        "guid"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string"
+        },
+        "guid": {
+          "type": "string"
+        },
+        "unity": {
+          "type": "string"
+        },
+        "captured_at": {
+          "type": "string"
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object"
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      }
+    },
+    "log": {
+      "$ref": "#/$defs/log"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "frames": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "object": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "path",
+        "position",
+        "bounds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "euler": {
+          "$ref": "#/$defs/vec3"
+        },
+        "bounds": {
+          "type": "object",
+          "required": [
+            "center",
+            "size"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "center": {
+              "$ref": "#/$defs/vec3"
+            },
+            "size": {
+              "type": "object",
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "z": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "callbacks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dynamic": {
+          "type": "boolean"
+        },
+        "animation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "required": [
+        "type",
+        "a",
+        "b"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "child_of",
+            "near",
+            "contact"
+          ]
+        },
+        "a": {
+          "type": "string"
+        },
+        "b": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "t": {
+          "type": "number"
+        }
+      }
+    },
+    "log": {
+      "type": "object",
+      "required": [
+        "samples",
+        "events"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "duration": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sample_hz": {
+          "type": "number",
+          "minimum": 0
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "t",
+              "id",
+              "p"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "t": {
+                "type": "number",
+                "minimum": 0
+              },
+              "id": {
+                "type": "string"
+              },
+              "p": {
+                "$ref": "#/$defs/vec3"
+              },
+              "v": {
+                "$ref": "#/$defs/vec3"
+              }
+            }
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "t",
+        "kind",
+        "a",
+        "intensity"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "t": {
+          "type": "number",
+          "minimum": 0
+        },
+        "kind": {
+          "enum": [
+            "collision",
+            "trigger",
+            "animation_phase"
+          ]
+        },
+        "a": {
+          "type": "string",
+          "minLength": 1
+        },
+        "b": {
+          "type": "string"
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "p": {
+          "$ref": "#/$defs/vec3"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "file",
+        "targets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "kind": {
+          "enum": [
+            "overview",
+            "closeup",
+            "context",
+            "clip"
+          ]
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "visible": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "position": {
+              "$ref": "#/$defs/vec3"
+            },
+            "forward": {
+              "$ref": "#/$defs/vec3"
+            },
+            "fov": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "width": {
+              "type": "integer"
+            },
+            "height": {
+              "type": "integer"
+            }
+          }
+        },
+        "t": {
+          "type": "number"
+        },
+        "t0": {
+          "type": "number"
+        },
+        "t1": {
+          "type": "number"
+        },
+        "projected_size": {
+          "type": "number",
+          "minimum": 0
+        },
+        "target_visible_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

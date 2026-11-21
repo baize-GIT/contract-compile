@@ -1,0 +1,115 @@
+{
+  "schema": "sonicintent.audio_program/1",
+  "scene": {
+    "name": "FixtureKitchen",
+    "path": "Assets/Scenes/FixtureKitchen.unity",
+    "guid": "fx000000",
+    "unity": "2022.3.62f3c1"
+  },
+  "planner": "rule",
+  "units": [
+    {
+      "id": "u00_room_tone",
+      "semantics": "quiet kitchen room tone",
+      "role": "bed",
+      "participants": [],
+      "source": {
+        "type": "virtual"
+      },
+      "trigger": {
+        "type": "always"
+      },
+      "audibility": {
+        "min_distance": 0,
+        "max_distance": 0
+      },
+      "evidence": [
+        "ov_0"
+      ],
+      "generation": {
+        "material": null,
+        "intensity": 0.3,
+        "duration": 8.0,
+        "loopable": true,
+        "dry": true,
+        "variants": 1,
+        "prompt": "quiet kitchen room tone, continuous ambient background",
+        "negative": "music, speech"
+      },
+      "provenance": "rule"
+    },
+    {
+      "id": "u01_fridge_hum",
+      "semantics": "refrigerator compressor hum",
+      "role": "loop",
+      "participants": [
+        "fx000000:Kitchen#0/Fridge#0"
+      ],
+      "source": {
+        "type": "object",
+        "object_id": "fx000000:Kitchen#0/Fridge#0"
+      },
+      "trigger": {
+        "type": "always"
+      },
+      "audibility": {
+        "min_distance": 0.5,
+        "max_distance": 18.0
+      },
+      "evidence": [
+        "cu_2"
+      ],
+      "generation": {
+        "material": "metal",
+        "intensity": 0.35,
+        "duration": 6.0,
+        "loopable": true,
+        "dry": true,
+        "variants": 1,
+        "prompt": "refrigerator compressor hum, metal material, steady",
+        "negative": "music, speech"
+      },
+      "provenance": "rule"
+    },
+    {
+      "id": "u02_mug_knock",
+      "semantics": "ceramic mug knocking on a wooden table",
+      "role": "one_shot",
+      "participants": [
+        "fx000000:Kitchen#0/Table#1/Mug#0",
+        "fx000000:Kitchen#0/Table#1"
+      ],
+      "source": {
+        "type": "object",
+        "object_id": "fx000000:Kitchen#0/Table#1/Mug#0",
+        "follow": true
+      },
+      "trigger": {
+        "type": "event",
+        "event": "collision",
+        "object_id": "fx000000:Kitchen#0/Table#1/Mug#0",
+        "min_intensity": 0.05,
+        "cooldown_s": 0.08,
+        "observed": 1
+      },
+      "audibility": {
+        "min_distance": 0.5,
+        "max_distance": 20.0
+      },
+      "evidence": [
+        "cu_1"
+      ],
+      "generation": {
+        "material": "ceramic",
+        "intensity": 0.55,
+        "duration": 2.0,
+        "loopable": false,
+        "dry": true,
+        "variants": 1,
+        "prompt": "ceramic mug knocking on a wooden table, single impact",
+        "negative": "music, speech"
+      },
+      "provenance": "rule"
+    }
+  ]
+}

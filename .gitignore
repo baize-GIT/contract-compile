@@ -6,3 +6,4 @@
 /dist/
 /out/
 *.log
+contracts/fixtures/invalid/

@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sonicintent.local/contracts/graph.schema.json",
+  "title": "Scene-Event Sound Intent Graph (G_s)",
+  "x-contract-version": "1.0.0",
+  "type": "object",
+  "required": [
+    "schema",
+    "nodes",
+    "edges"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "sonicintent.scene_graph/1"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(scene|source|event|zone):.+"
+        },
+        "type": {
+          "enum": [
+            "scene",
+            "source",
+            "event",
+            "zone"
+          ]
+        },
+        "object_id": {
+          "type": "string"
+        },
+        "unit_id": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "bed",
+            "loop",
+            "one_shot"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "collision",
+            "trigger",
+            "animation_phase"
+          ]
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "type",
+        "a",
+        "b",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "child_of",
+            "near",
+            "contact",
+            "participates_in",
+            "located_at",
+            "triggers",
+            "emits",
+            "in_zone"
+          ]
+        },
+        "a": {
+          "type": "string"
+        },
+        "b": {
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "recorded",
+            "inferred"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "t": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "basis": {
+            "const": "inferred"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "evidence"
+        ]
+      }
+    }
+  }
+}

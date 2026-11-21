@@ -1,0 +1,110 @@
+{
+  "schema": "sonicintent.scene_graph/1",
+  "nodes": [
+    {
+      "id": "scene:fx000000:Kitchen#0/Fridge#0",
+      "type": "scene",
+      "object_id": "fx000000:Kitchen#0/Fridge#0"
+    },
+    {
+      "id": "scene:fx000000:Kitchen#0/Table#1",
+      "type": "scene",
+      "object_id": "fx000000:Kitchen#0/Table#1"
+    },
+    {
+      "id": "scene:fx000000:Kitchen#0/Table#1/Mug#0",
+      "type": "scene",
+      "object_id": "fx000000:Kitchen#0/Table#1/Mug#0"
+    },
+    {
+      "id": "source:u00_room_tone",
+      "type": "source",
+      "unit_id": "u00_room_tone",
+      "role": "bed"
+    },
+    {
+      "id": "source:u01_fridge_hum",
+      "type": "source",
+      "unit_id": "u01_fridge_hum",
+      "role": "loop"
+    },
+    {
+      "id": "source:u02_mug_knock",
+      "type": "source",
+      "unit_id": "u02_mug_knock",
+      "role": "one_shot"
+    },
+    {
+      "id": "event:collision:fx000000:Kitchen#0/Table#1/Mug#0",
+      "type": "event",
+      "kind": "collision",
+      "object_id": "fx000000:Kitchen#0/Table#1/Mug#0"
+    }
+  ],
+  "edges": [
+    {
+      "type": "child_of",
+      "a": "scene:fx000000:Kitchen#0/Table#1/Mug#0",
+      "b": "scene:fx000000:Kitchen#0/Table#1",
+      "basis": "recorded"
+    },
+    {
+      "type": "contact",
+      "a": "scene:fx000000:Kitchen#0/Table#1/Mug#0",
+      "b": "scene:fx000000:Kitchen#0/Table#1",
+      "basis": "recorded",
+      "t": 3.2
+    },
+    {
+      "type": "participates_in",
+      "a": "scene:fx000000:Kitchen#0/Fridge#0",
+      "b": "source:u01_fridge_hum",
+      "basis": "inferred",
+      "evidence": [
+        "cu_2"
+      ]
+    },
+    {
+      "type": "located_at",
+      "a": "source:u01_fridge_hum",
+      "b": "scene:fx000000:Kitchen#0/Fridge#0",
+      "basis": "inferred",
+      "evidence": [
+        "cu_2"
+      ]
+    },
+    {
+      "type": "participates_in",
+      "a": "scene:fx000000:Kitchen#0/Table#1/Mug#0",
+      "b": "source:u02_mug_knock",
+      "basis": "inferred",
+      "evidence": [
+        "cu_1"
+      ]
+    },
+    {
+      "type": "participates_in",
+      "a": "scene:fx000000:Kitchen#0/Table#1",
+      "b": "source:u02_mug_knock",
+      "basis": "inferred",
+      "evidence": [
+        "cu_1"
+      ]
+    },
+    {
+      "type": "located_at",
+      "a": "source:u02_mug_knock",
+      "b": "scene:fx000000:Kitchen#0/Table#1/Mug#0",
+      "basis": "inferred",
+      "evidence": [
+        "cu_1"
+      ]
+    },
+    {
+      "type": "triggers",
+      "a": "event:collision:fx000000:Kitchen#0/Table#1/Mug#0",
+      "b": "source:u02_mug_knock",
+      "basis": "recorded"
+    }
+  ]
+}
