@@ -1,0 +1,14 @@
+{
+    "name": "SonicIntent.SteamAudioBridge",
+    "rootNamespace": "SonicIntent",
+    "references": ["SonicIntent.Runtime", "SteamAudioUnity"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": ["STEAMAUDIO_ENABLED"],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

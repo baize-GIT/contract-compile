@@ -1,0 +1,17 @@
+[project]
+name = "sonicintent"
+version = "0.1.0"
+description = "Reproduction of the SonicIntent offline pipeline (plan, generate, compile) and the transmission MLP"
+requires-python = ">=3.10"
+dependencies = ["numpy", "soundfile"]
+
+[project.optional-dependencies]
+# MMAudio is installed separately from https://github.com/hkchengrex/MMAudio (pip install -e .)
+vlm = ["pillow"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["sonicintent"]
