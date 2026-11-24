@@ -46,7 +46,18 @@ LOOP_RULES = [
     (r"radio", "old radio playing soft music at low volume", "plastic", "soft"),
     (r"tv|television", "muffled television chatter", "plastic", "soft"),
     (r"fire ?place|fire|stove ?fire|burner", "gas burner flame hissing", "metal", "soft"),
-    (r"engine|car|truck|bus", "car engine idling", "metal", "medium"),
+    (r"engine|car|cars|truck|bus|taxi|van|sedan|suv|vehicle|motorbike|motorcycle|scooter",
+     "car engine idling", "metal", "medium"),
+    (r"traffic ?light|signal|crosswalk|pedestrian ?light", "pedestrian crossing signal beeping", "plastic", "soft"),
+    (r"ac ?unit|air ?con|aircon|hvac|condenser", "air conditioner outdoor unit humming", "metal", "soft"),
+    (r"generator|transformer", "electrical transformer buzzing", "metal", "soft"),
+    (r"construction|jackhammer|excavator|crane", "distant construction machinery", "metal", "medium"),
+    (r"bird|pigeon|crow|sparrow", "birds chirping", "organic", "soft"),
+
+    (r"flag|banner|awning", "fabric flapping in the wind", "fabric", "soft"),
+    (r"sewer|drain|gutter", "water trickling into a storm drain", "water", "soft"),
+    (r"train|tram|subway|metro", "train passing on rails", "metal", "loud"),
+    (r"bell|church", "distant church bell", "metal", "medium"),
     (r"ferris|carousel|merry|coaster|ride", "amusement ride machinery rumbling", "metal", "medium"),
 ]
 # Animal sounds only for objects that are animated (a static "Chicken_Timer" is a kitchen prop).
@@ -58,6 +69,8 @@ IMPACT_RULES = [
     (r"spoons?|forks?|knife|knives|cutlery", "metal cutlery clinking", "metal"),
     (r"chairs?|stools?", "wooden chair scraping and bumping on the floor", "wood"),
     (r"doors?|drawers?|cabinets?|cupboards?", "wooden cabinet door closing", "wood"),
+    (r"trash ?cans?|bins?|dumpsters?", "metal trash can lid banging", "metal"),
+    (r"cones?|barriers?|barrels?", "plastic traffic cone knocked over", "plastic"),
     (r"balls?", "rubber ball bouncing", "rubber"),
     (r"box(?:es)?|crates?|books?", "cardboard box thudding", "cardboard"),
     (r"cans?|tins?", "metal can clanking", "metal"),
@@ -84,7 +97,8 @@ EXCLUDE = r"magnet|drawing|picture|frame|poster|sticker|label|trim|molding|proxy
 
 BED_BY_HINT = [
     (r"kitchen|room|house|indoor|interior|apartment|home", "quiet indoor kitchen room tone with faint appliance hum"),
-    (r"city|urban|street|town", "distant city traffic ambience"),
+    (r"city|urban|street|town|downtown|road|neighbo(u)?rhood|block|avenue|plaza|square",
+     "distant city traffic ambience with occasional horns"),
     (r"farm|rural|field|barn", "open countryside ambience with wind and distant birds"),
     (r"park|amusement|fair|carnival", "busy amusement park crowd ambience"),
 ]
@@ -92,6 +106,7 @@ LOUD = {"soft": 0.35, "medium": 0.6, "loud": 0.85}
 # Generation lengths. MMAudio is trained on 8 s; shorter clips cost proportionally less.
 # One-shots are trimmed by the compiler anyway, so 2 s is enough for an impact.
 BED_S, LOOP_S, ONESHOT_S = 8.0, 6.0, 2.0
+MAX_PER_SEMANTICS = 6   # local units per (role, semantics); see _cap_repeats
 EVENT_KINDS = ("collision", "trigger", "animation_phase")
 
 
@@ -251,13 +266,14 @@ class RulePlanner:
                 unclassified.append({"object_id": oid, "name": o.get("name"),
                                      "observed_events": len(evts), "moving": oid in moving})
 
+        units, capped = _cap_repeats(units, objs, MAX_PER_SEMANTICS)
         for i, u in enumerate(units):
             u["id"] = f"u{i:02d}_{slug(u['semantics'], 24)}"
         program = {"schema": "sonicintent.audio_program/1", "scene": bundle["scene"], "planner": self.name,
                    "units": units}
         return Plan(program, build_graph(bundle, units),
                     {"unclassified_candidates": unclassified, "skipped_without_event_hook": skipped,
-                     "excluded_decorative": excluded})
+                     "excluded_decorative": excluded, "capped_repeats": capped})
 
     @staticmethod
     def _unit(role, semantics, participants, source, trigger, audibility, evidence, *, material,
@@ -271,6 +287,31 @@ class RulePlanner:
         u["generation"]["prompt"] = serialize_unit(u)
         u["generation"]["negative"] = "music, speech, singing, reverb, noise hiss"
         return u
+
+
+def _cap_repeats(units: list[dict], objs: dict, limit: int) -> tuple[list[dict], list[dict]]:
+    """Keeps at most `limit` local units per (role, semantics). Outdoor scenes repeat props (parked
+    cars, AC units) by the dozen; every copy as its own loop floods both the review sheet and the
+    mixer. Kept: event-triggered units first, then the largest objects. Dropped ones are reported."""
+    groups: dict[tuple, list[dict]] = {}
+    for u in units:
+        if u["role"] != "bed":
+            groups.setdefault((u["role"], u["semantics"]), []).append(u)
+    drop: set[int] = set()
+    report = []
+    for (role, sem), us in groups.items():
+        if len(us) <= limit:
+            continue
+        def size(u):
+            o = objs.get(u["source"].get("object_id"), {})
+            s = o.get("bounds", {}).get("size", {})
+            return (u["trigger"]["type"] == "event", s.get("x", 0) * s.get("y", 0) * s.get("z", 0))
+        ranked = sorted(us, key=size, reverse=True)
+        for u in ranked[limit:]:
+            drop.add(id(u))
+        report.append({"role": role, "semantics": sem, "kept": limit, "dropped": len(us) - limit,
+                       "dropped_objects": [u["source"].get("object_id") for u in ranked[limit:]]})
+    return [u for u in units if id(u) not in drop], report
 
 
 def build_graph(bundle: dict, units: list[dict]) -> dict:
@@ -434,9 +475,11 @@ def run(capture_dir: str | Path, planner: str = "auto") -> Plan:
     save_json(plan.graph, capture_dir / "scene_graph.json")
     save_json(plan.report, capture_dir / "plan_report.json")
     roles = {r: sum(u["role"] == r for u in plan.program["units"]) for r in ROLES}
+    capped = sum(c["dropped"] for c in plan.report.get("capped_repeats", []))
     print(f"[plan] planner={plan.program['planner']} units={len(plan.program['units'])} {roles}; "
           f"unclassified={len(plan.report['unclassified_candidates'])} "
-          f"skipped_no_hook={len(plan.report['skipped_without_event_hook'])}")
+          f"skipped_no_hook={len(plan.report['skipped_without_event_hook'])}"
+          + (f" capped_repeats={capped}" if capped else ""))
     return plan
 
 
