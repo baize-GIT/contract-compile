@@ -1,4 +1,4 @@
-# Collects everything needed to diagnose a test run into one small zip to send back.
+﻿# Collects everything needed to diagnose a test run into one small zip to send back.
 #   powershell -ExecutionPolicy Bypass -File tester\collect.ps1 -Name city [-Root D:\si_test] [-WithAudio]
 # Included: run_info, bundle/program/graph/manifest, plan_report, review.csv, compile_report,
 # contract check report, all logs, captured stills, machine info, feedback form.
@@ -8,13 +8,15 @@ param(
     [string]$Root = $(if ($env:SI_ROOT) { $env:SI_ROOT } else { "D:\si_test" }),
     [switch]$WithAudio
 )
-$ErrorActionPreference = "Stop"
+# "Continue": native tools write to stderr; failures are detected via $LASTEXITCODE
+$ErrorActionPreference = "Continue"
 $Repo = Split-Path -Parent $PSScriptRoot
 $Run = "$Root\runs\$Name"
 if (-not (Test-Path $Run)) { Write-Host "no run at $Run" -ForegroundColor Red; exit 1 }
 $stage = Join-Path $env:TEMP "si_collect_$Name"
 Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $stage | Out-Null
+New-Item -ItemType Directory -Force "$stage\logs" | Out-Null
 
 foreach ($f in "run_info.json", "bundle.json", "audio_program.json", "scene_graph.json", "plan_report.json", "review.csv", "preview_log.json") {
     if (Test-Path "$Run\$f") { Copy-Item "$Run\$f" $stage }
@@ -41,7 +43,7 @@ $info = [ordered]@{
 }
 $info | ConvertTo-Json | Set-Content "$stage\machine.json" -Encoding utf8
 if (Test-Path "$Root\setup.log") { Copy-Item "$Root\setup.log" "$stage\logs\setup.log" }
-foreach ($f in "反馈表.md") { if (Test-Path "$Repo\tester\$f") { Copy-Item "$Repo\tester\$f" $stage } }
+if (Test-Path "$Repo\tester\feedback.md") { Copy-Item "$Repo\tester\feedback.md" $stage }
 
 $out = "$Root\SonicIntent_feedback_${Name}_$(Get-Date -Format yyyyMMdd_HHmm).zip"
 Compress-Archive -Path "$stage\*" -DestinationPath $out -Force

@@ -1,4 +1,4 @@
-# Runs the whole SonicIntent pipeline on one Unity scene.
+﻿# Runs the whole SonicIntent pipeline on one Unity scene.
 #   powershell -ExecutionPolicy Bypass -File tester\run_scene.ps1 `
 #       -Unity "C:\Program Files\Unity\Hub\Editor\2022.3.62f3c1\Editor\Unity.exe" `
 #       -Project "D:\work\City" -Scene "Assets/Scenes/City.unity" [-Name city] [-Seconds 20] [-Step all]
@@ -24,7 +24,8 @@ param(
     [switch]$Yes,
     [string]$Root = $(if ($env:SI_ROOT) { $env:SI_ROOT } else { "D:\si_test" })
 )
-$ErrorActionPreference = "Stop"
+# "Continue": native tools write to stderr; failures are detected via $LASTEXITCODE
+$ErrorActionPreference = "Continue"
 $Repo = Split-Path -Parent $PSScriptRoot
 if (-not (Test-Path "$Root\si_env.ps1")) { Write-Host "run tester\setup.ps1 first ($Root\si_env.ps1 missing)" -ForegroundColor Red; exit 1 }
 . "$Root\si_env.ps1"
@@ -33,6 +34,9 @@ if (-not $Name) { $Name = [IO.Path]::GetFileNameWithoutExtension($Scene) -replac
 $Run = "$Root\runs\$Name"
 New-Item -ItemType Directory -Force $Run, "$Run\logs" | Out-Null
 $SteamPkg = "$Root\SteamAudio.unitypackage"
+if (Test-Path "$Repo\third_party\SteamAudio.unitypackage") {
+    $SteamPkg = "$Repo\third_party\SteamAudio.unitypackage"
+}
 
 function Step($m) { Write-Host "`n=== $m" -ForegroundColor Cyan }
 function Fail($m) { Write-Host "FAILED: $m" -ForegroundColor Red; Write-Host "logs: $Run\logs" -ForegroundColor Red; exit 1 }
@@ -48,7 +52,9 @@ function UnityBatch([string]$log, [string[]]$a, [switch]$NoQuit) {
     }
     $args_ = @("-batchmode", "-projectPath", $Project, "-logFile", "$Run\logs\$log") + $a
     if (-not $NoQuit) { $args_ = @("-quit") + $args_ }
-    $p = Start-Process -FilePath $Unity -ArgumentList $args_ -PassThru -Wait
+    # Start-Process joins ArgumentList without escaping; quote paths containing spaces explicitly.
+    $quoted = $args_ | ForEach-Object { '"' + ($_ -replace '"', '\"') + '"' }
+    $p = Start-Process -FilePath $Unity -ArgumentList $quoted -PassThru -Wait
     $l = Get-Content "$Run\logs\$log" -ErrorAction SilentlyContinue
     $l | Select-String "\[SonicIntent\]" | ForEach-Object { Write-Host $_.Line }
     $bad = $l | Select-String "error CS\d+|Scripts have compiler errors|could not be added|executeMethod.*threw|Exception:" | Select-Object -First 8
@@ -139,7 +145,7 @@ if (& $do "plan") {
 if (& $do "generate") {
     if ((Test-Path "$Run\review.csv") -and -not $NoReview) {
         Step "apply review sheet"
-        Py @("-m", "sonicintent.contracts.review", "apply", $Run, "$Run\review.csv", "--reviewer", $env:USERNAME, "--allow-pending") "review.log"
+        Py @("-m", "sonicintent.contracts.review", "apply", $Run, "$Run\review.csv", "--reviewer", $env:USERNAME) "review.log"
     }
     Step "generate: MMAudio, text-only, 25 steps"
     Py @("-m", "sonicintent.generate", $Run, "--no-video", "--mmaudio-root", $env:MMAUDIO_ROOT) "generate.log"
@@ -157,5 +163,5 @@ if (& $do "deploy") {
     UnityBatch "deploy.log" @("-executeMethod", "SonicIntent.EditorTools.BatchDeploy.Run", "-siScene", $Scene, "-siZip", $zip.FullName) -NoQuit
     $copy = ($Scene -replace '\.unity$', '_SonicIntent.unity')
     Write-Host "`nDONE. In Unity open $copy and press Play. Audition page: $Run\audioworld\index.html" -ForegroundColor Green
-    Write-Host "Then fill tester\反馈表.md and run tester\collect.ps1 -Name $Name"
+    Write-Host "Then fill tester\feedback.md and run tester\collect.ps1 -Name $Name"
 }

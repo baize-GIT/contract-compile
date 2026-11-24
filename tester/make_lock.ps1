@@ -1,4 +1,4 @@
-# Regenerates requirements-lock.txt from a working environment.
+﻿# Regenerates requirements-lock.txt from a working environment.
 #   powershell -ExecutionPolicy Bypass -File tester\make_lock.ps1 -Python D:\sonicintent\envs\mmaudio\python.exe
 param([Parameter(Mandatory)][string]$Python)
 $lines = & $Python -m pip freeze --exclude-editable | Where-Object { $_ -notmatch '^(-e |gdown==|setuptools==|pip==|wheel==)' -and $_ -notmatch ' @ ' }
