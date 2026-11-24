@@ -83,7 +83,7 @@ powershell -ExecutionPolicy Bypass -File tester\run_scene.ps1 -Unity $U -Project
 ## 4. 试听
 
 1. **不开 Unity 也能听**：用浏览器打开 `D:\si_test\runs\city\audioworld\index.html`，可以逐个试听生成的声音。
-2. **在场景里听**：用 Unity 打开工程，打开 `<场景>_SonicIntent.unity`，按 Play，戴上耳机，在场景里走动，注意声音的方向和远近是否正确。
+2. **在场景里听**：用 Unity 打开工程，打开 `<场景>_SonicIntent.unity`。先到 `Project Settings > Audio`，将 **Spatializer Plugin** 设为 **Steam Audio Spatializer**（若菜单名称略有不同，选择包含 Steam Audio 的项）。工具包菜单 `Tools > SonicIntent > Apply default spatial-audio configuration` 也可在编辑器会话中设置它。确认场景有且只有一个启用的 AudioListener，再按 Play，戴上耳机听。没有设置空间化插件时，不能据此判断 HRTF 效果。
 
 ## 5. 反馈
 
@@ -100,6 +100,7 @@ powershell -ExecutionPolicy Bypass -File tester\collect.ps1 -Name city
 ## 6. 已知限制（不用反馈）
 
 - **批处理预览只推进动画和物理。** 车、门、电梯这类靠脚本 `Update()` 移动的物体，在预览里不会动，所以识别不出来。如果城市场景的车是脚本驱动的，可以在 Unity 里打开 `Tools > SonicIntent`，用 Play Mode 录一次预览，再从 `-Step plan` 继续跑。
+- 用 Play Mode 重新采集时，先把窗口里的 **Capture folder** 设为 `D:\si_test\runs\city`（或自定义 Root 下的同名目录），依次执行 Scan、Run preview，再关闭编辑器，从 `-Step plan` 继续。否则会读到旧的批处理采集数据。
 - **规则规划器靠物体名称识别声源。** 名字是通用的（Cube、SM_001）或中文时，很可能识别不到，这时请在反馈表里列出漏掉的声音。
 - **声音和动作不同步。** 角色动作配的是独立循环的音频，不跟动画节拍对齐。这是已知问题，正在做。
 - **室内遮挡衰减偏重。** 户外场景影响较小。

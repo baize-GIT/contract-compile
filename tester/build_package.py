@@ -32,6 +32,8 @@ def main():
                 continue
             if p.suffix in (".pyc", ".log") or p.name == "VERSION.txt":
                 continue
+            if rel.as_posix() in ("tester/测试说明.md", "tester/反馈表.md"):
+                continue  # TEST_CITY.md / feedback.md are the maintained tester-facing copies
             files.append((p, rel.as_posix()))
     if args.steam.is_file():
         files.append((args.steam, "third_party/SteamAudio.unitypackage"))
