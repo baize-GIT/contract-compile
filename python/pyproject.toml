@@ -1,9 +1,17 @@
 [project]
 name = "sonicintent"
-version = "0.1.0"
-description = "Reproduction of the SonicIntent offline pipeline (plan, generate, compile) and the transmission MLP"
+version = "0.2.0"
+description = "Reproduction of the SonicIntent offline pipeline: contracts, planner, generator wrapper, AudioWorld compiler, transmission MLP"
 requires-python = ">=3.10"
-dependencies = ["numpy", "soundfile"]
+# contracts/ needs only the standard library; these are for the compiler and planner
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "soundfile>=0.12",
+    "librosa>=0.10",
+    "soxr>=0.3",
+    "pyloudnorm>=0.1.1",
+]
 
 [project.optional-dependencies]
 # MMAudio is installed separately from https://github.com/hkchengrex/MMAudio (pip install -e .)
@@ -13,5 +21,5 @@ vlm = ["pillow"]
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-packages = ["sonicintent"]
+[tool.setuptools.packages.find]
+include = ["sonicintent*"]

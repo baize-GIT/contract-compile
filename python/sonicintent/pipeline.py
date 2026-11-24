@@ -12,7 +12,8 @@ import argparse
 import os
 from pathlib import Path
 
-from . import clips, compile as compile_mod, generate, plan
+from . import clips, generate, plan
+from .compiler.compile import compile_world
 
 
 def main():
@@ -29,7 +30,7 @@ def main():
     if not a.skip_plan:
         plan.run(d, a.planner)
     generate.run(d, a.mmaudio_root, use_video=not a.no_video)
-    compile_mod.compile_world(d)
+    compile_world(d, make_zip=True)
 
 
 if __name__ == "__main__":
