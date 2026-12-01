@@ -29,7 +29,9 @@
 | 3.2.2 P_s、式 (2) G_s | `python/sonicintent/plan.py`（`RulePlanner` / `VLMPlanner` / `build_graph` / `validate_units`） |
 | 3.2.3 确定性序列化器 | `plan.serialize_unit` |
 | 3.2.3 推理：25 步 Euler、CFG 4.5 | `python/sonicintent/generate.py` |
-| 3.2.4 编译 | `python/sonicintent/compile.py` |
+| 3.2.4 编译 | `python/sonicintent/compiler/`（v1；旧入口 `compile.py` 只做转发） |
+| 3.2.4 编译检查与交付 | `python/sonicintent/tools/{crosscheck,deliver}.py` |
+| 7.1 内容修复与执行修复分离 | `python/sonicintent/tools/{editdiff,propagation}.py` |
 | 3.3.1 实例化 | `Editor/AudioWorldImporter.cs`、`Runtime/AudioWorldRuntime.Instantiate` |
 | 3.3.2 适配器 | `Runtime/Events.cs` |
 | 3.3.2 规则引擎 | `AudioWorldRuntime.OnEvent / SelectVariant` |
@@ -44,13 +46,21 @@
 - JSON 字段名：见 `Runtime/Model.cs`。
 - 规则规划器关键词表：`plan.LOOP_RULES / IMPACT_RULES`。
 - 生成时长：背景 8 s、循环 6 s、一次性 2 s。
-- 响度目标（活动段 RMS）：背景 -30、循环 -24、一次性 -18 dBFS；峰值上限 0.98。
-- 静音阈值 -50 dB（相对峰值）；一次性预留 10 ms，尾部 30 ms 淡出；循环接缝 0.25 s 等功率交叉淡化。
-- onset：5 ms 帧能量高于底噪 12 dB 且在峰值 30 dB 内的第一帧。
+- 编译器 v1 参数（`compiler/config.py`）：48 kHz PCM16；BS.1770 响度目标背景 -32、循环 -26、一次性 -20 LUFS；真峰值 -1 dBTP，限幅最多 9 dB；一次性预留 10 ms、尾部 50 ms、淡出 30 ms；循环接缝 0.25 s 等功率交叉淡化，切点在 20 ms 内搜索。
+- onset：5 ms 包络中第一个距峰值 20 dB 以内、并比前 30 ms 上升至少 9 dB 的帧，回溯到上升起点。
 - 调度保护间隔 20 ms；冷却 80 ms；每锚点最多 4 个复音。
 - 透射教师：射线透射先验在幅度域平均后转 dB，再按厚度加 3/6/9 dB/m 的低/中/高频斜率；可听度为距离、频带电平和强度的 logistic。材质先验取 Steam Audio 4.8.1 默认材质。
 - Steam Audio 接入：occlusion 固定为 0，透射三频带承担全部增益（网络输出已含无遮挡射线）。
 - 可见 Object-ID 用射线网格代替 ID 渲染通道（不依赖渲染管线）。
+
+## B 任务（契约与编译）
+
+交接说明见 [`docs/b/B任务交接指南.md`](docs/b/B任务交接指南.md)，命令速查见 [`docs/b/RUNBOOK.md`](docs/b/RUNBOOK.md)。新电脑上不需要 GPU、Unity 或模型：
+
+```powershell
+python -m venv .venv ; .\.venv\Scripts\python.exe -m pip install -e python
+.\.venv\Scripts\python.exe tools\b_repro.py          # 成功时最后一行为 ALL PASS
+```
 
 ## 运行
 

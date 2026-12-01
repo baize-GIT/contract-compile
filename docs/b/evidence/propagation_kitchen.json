@@ -1,0 +1,113 @@
+{
+  "experiment": "edit propagation",
+  "at": "2026-12-01T08:47:45",
+  "capture": "D:\\sonicintent\\runs\\kitchen",
+  "unit": "u12_knife_chopping_vegetable",
+  "unit_role": "loop",
+  "units_total": 12,
+  "baseline": {
+    "compile_s": 4.79,
+    "files": 27,
+    "crosscheck_passed": true
+  },
+  "results": [
+    {
+      "edit": "E-radius",
+      "detail": {
+        "field": "audibility.max_distance",
+        "from": 25.7,
+        "to": 12.8
+      },
+      "compile_s": 2.63,
+      "categories": [
+        "range"
+      ],
+      "changed_fields": [
+        "audibility.max_distance"
+      ],
+      "spread_units": [
+        "u12_knife_chopping_vegetable"
+      ],
+      "local": true,
+      "changed_files": [
+        "audio_program.json",
+        "manifest.json"
+      ],
+      "changed_audio_files": [],
+      "other_units_audio_changed": [],
+      "assets_reprocessed": 12,
+      "assets_with_new_audio": 0,
+      "crosscheck_passed": true,
+      "crosscheck_failures": {}
+    },
+    {
+      "edit": "E-rebind",
+      "detail": {
+        "field": "source.object_id",
+        "from": "Cutting Vegetables (loop)",
+        "to": "Cutting Vegetables (loop)/Beta_Surface"
+      },
+      "compile_s": 2.63,
+      "categories": [
+        "binding"
+      ],
+      "changed_fields": [
+        "source.object_id",
+        "participants",
+        "anchor.object_id",
+        "anchor.path",
+        "anchor.follow"
+      ],
+      "spread_units": [
+        "u12_knife_chopping_vegetable"
+      ],
+      "local": true,
+      "changed_files": [
+        "audio_program.json",
+        "manifest.json",
+        "scene_graph.json"
+      ],
+      "changed_audio_files": [],
+      "other_units_audio_changed": [],
+      "assets_reprocessed": 12,
+      "assets_with_new_audio": 0,
+      "crosscheck_passed": true,
+      "crosscheck_failures": {}
+    },
+    {
+      "edit": "E-timbre",
+      "detail": {
+        "field": "generated audio",
+        "from": "u12_knife_chopping_vegetable__v0.wav",
+        "to": "content of u00_quiet_indoor_kitchen_roo__v0.wav"
+      },
+      "compile_s": 2.57,
+      "categories": [
+        "timbre"
+      ],
+      "changed_fields": [
+        "u12_knife_chopping_vegetable__v0.original_audio",
+        "u12_knife_chopping_vegetable__v0.duration_s",
+        "u12_knife_chopping_vegetable__v0.loop",
+        "u12_knife_chopping_vegetable__v0.loudness_lufs"
+      ],
+      "spread_units": [
+        "u12_knife_chopping_vegetable"
+      ],
+      "local": true,
+      "changed_files": [
+        "audio/u12_knife_chopping_vegetable__v0.wav",
+        "manifest.json",
+        "original/u12_knife_chopping_vegetable__v0.wav"
+      ],
+      "changed_audio_files": [
+        "audio/u12_knife_chopping_vegetable__v0.wav"
+      ],
+      "other_units_audio_changed": [],
+      "assets_reprocessed": 12,
+      "assets_with_new_audio": 1,
+      "crosscheck_passed": true,
+      "crosscheck_failures": {}
+    }
+  ]
+}

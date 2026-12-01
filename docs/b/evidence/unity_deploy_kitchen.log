@@ -1,0 +1,17 @@
+﻿# Excerpt of Unity batch deploy log (Unity 2022.3.62f3c1), 2026-12-01. Full log kept at D:\sonicintent\scenes\Kitchen\si_deploy_b.log
+
+Successfully changed project path to: D:\sonicintent\scenes\Kitchen
+[SonicIntent] deploy: Deployed 12 assets (bed=1, loop=11) to Assets/StylArts/StylizedHouseInterior/Scene/URP_Stylized_House_Interior_SonicIntent.unity.
+[SonicIntent] instantiate ok=True backend=steam-audio errors=[] warnings=[]
+[SonicIntent] host anc_u00_quiet_indoor_kitchen_roo       bed   -> virtual
+[SonicIntent] host anc_u01_refrigerator_compressor_       loop  -> Meshes/Fridge_SM_2 dist=7.1m clear=0.6 bands=(-37,-41,-40)dB aud=0.21
+[SonicIntent] host anc_u03_wall_clock_ticking             loop  -> Meshes/Kitchen_Props_A_Clock_2 dist=8.7m clear=0.4 bands=(-58,-71,-73)dB aud=0.02
+[SonicIntent] host anc_u04_microwave_oven_humming_w       loop  -> Meshes/SM_Microwave_104 dist=7.5m clear=0.8 bands=(-10,-11,-10)dB aud=0.61
+[SonicIntent] host anc_u05_wall_clock_ticking             loop  -> Meshes/Kitchen_Props_A_Clock2_152 dist=7.2m clear=0.8 bands=(-6,-6,-4)dB aud=0.68
+[SonicIntent] host anc_u06_old_radio_playing_soft_m       loop  -> Meshes/SM_Radio_166 dist=11.3m clear=1.0 bands=(0,0,0)dB aud=0.69
+[SonicIntent] host anc_u08_spoon_scraping_a_bowl_wh       loop  -> Eat (hand bowl) loop dist=4.1m clear=0.4 bands=(-9,-8,-8)dB aud=0.80
+[SonicIntent] host anc_u09_person_sipping_a_drink_a       loop  -> drinking dist=3.1m clear=1.0 bands=(0,0,0)dB aud=0.91
+[SonicIntent] host anc_u10_spoon_scraping_a_bowl_wh       loop  -> Eat (hand bowl) loop (1) dist=4.8m clear=0.2 bands=(-17,-17,-18)dB aud=0.65
+[SonicIntent] host anc_u11_water_running_while_wash       loop  -> Washing vegetables (loop) dist=7.4m clear=0.2 bands=(-15,-17,-18)dB aud=0.61
+[SonicIntent] host anc_u12_knife_chopping_vegetable       loop  -> Cutting Vegetables (loop) dist=5.2m clear=0.0 bands=(-48,-55,-58)dB aud=0.09
+[SonicIntent] host anc_u13_food_sizzling_in_a_fryin       loop  -> cook using pan dist=7.1m clear=0.6 bands=(-6,-6,-6)dB aud=0.81
