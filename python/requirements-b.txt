@@ -1,0 +1,11 @@
+# Task B (contracts + compiler + tools). No GPU, no MMAudio, no Unity needed.
+# Verified with two environments:
+#   A) Python 3.11.18  numpy 2.0.2  scipy 1.17.1  librosa 0.11.0  soundfile 0.14.0  soxr 1.1.0  pyloudnorm 0.2.0
+#   B) Python 3.14.10  numpy 2.5.5  scipy 1.18.1  librosa 1.0.1   soundfile 0.14.0  soxr 1.2.0  pyloudnorm 0.2.0
+# Contracts (sonicintent.contracts) need only the standard library.
+numpy>=2.0,<3
+scipy>=1.17,<2
+soundfile>=0.14,<1
+librosa>=0.11,<2
+soxr>=1.1,<2
+pyloudnorm>=0.2,<0.3

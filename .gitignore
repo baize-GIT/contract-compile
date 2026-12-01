@@ -7,3 +7,6 @@
 /out/
 *.log
 contracts/fixtures/invalid/
+
+# keep the Unity deploy excerpt used as B evidence
+!docs/b/evidence/*.log

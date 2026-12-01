@@ -41,6 +41,7 @@ def main():
         if notice.is_file():
             files.append((notice, "third_party/SteamAudio-THIRDPARTY.md"))
     files.append((ROOT / "tester" / "NOTICE.md", "third_party/NOTICE.md"))
+    files.append((ROOT / "tester" / "FILE_GUIDE.md", "README.md"))
     try:
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     except (OSError, subprocess.CalledProcessError):
@@ -50,7 +51,7 @@ def main():
         for p, rel in sorted(files, key=lambda pair: pair[1]):
             z.write(p, "SonicIntent_CityTester/" + rel)
         z.writestr("SonicIntent_CityTester/START_HERE.md",
-                   "# City tester\n\nRead tester/TEST_CITY.md first.\n"
+                   "# City tester\n\nRead README.md for the file guide, then tester/TEST_CITY.md for instructions.\n"
                    "No model weights or city project are included.\n")
         z.writestr("SonicIntent_CityTester/tester/VERSION.txt", f"{revision}\nBuilt {stamp} from working tree\n")
         z.writestr("SonicIntent_CityTester/CONTENTS.sha256.json", json.dumps(sums, indent=2))
